@@ -1,0 +1,14 @@
+# Only the skill and the files that describe the repository are tracked. Everything else in this
+# folder stays local: the sample novels (copyrighted text), held-out inputs, eval cases, backtest
+# workspaces and their outputs, and the project folders the skill creates when it runs.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/skills/
+
+# Inside the skill, ignore generated files and any project folder created by running it there.
+__pycache__/
+*.pyc
+*-project/
+.DS_Store
