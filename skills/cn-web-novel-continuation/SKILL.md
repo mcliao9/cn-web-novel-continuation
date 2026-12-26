@@ -211,9 +211,9 @@ epilogue. An ending that closes every thread in a handful of chapters is a secon
 
 Before showing the plan, check it against itself: outline, `plan.json` and arc files agree; every
 open 主 thread is carried by an arc or dropped with a reason (`progress.py status` lists the ones
-that are not); in `rebuild` and `branch` every changed role is declared. Then check it against
-canon: every existing character the outline brings on stage is looked up in the source (alive,
-dead, sealed, where). In `rebuild`, each volume lists the original volumes it `echoes`, and
+that are not); in `rebuild` and `branch` every changed role is declared; arcs do not keep turning
+on the same device (`devices.py plan`). Then check it against canon: every existing character the
+outline brings on stage is looked up in the source (alive, dead, sealed, where). In `rebuild`, each volume lists the original volumes it `echoes`, and
 `progress.py status` flags stretches that walk through the original in order.
 
 Detail the plan on a rolling basis: every volume and arc is outlined up front, but chapter-by-chapter
@@ -233,6 +233,7 @@ Read `references/writing.md`. Each session:
    ```bash
    python3 scripts/style.py check --project <project> chapters/NNNN.txt …  # --reference early for rebuilds
    python3 scripts/chapters.py address --project <project> chapters/NNNN.txt
+   python3 scripts/devices.py check --project <project> chapters/NNNN.txt …   # last three or four together
    python3 scripts/leakcheck.py --project <project> chapters/NNNN.txt     # only after a cut
    ```
    Give `style.py check` the last three or four chapters together: besides each chapter it checks
@@ -246,9 +247,10 @@ Read `references/writing.md`. Each session:
 4. Add the new canon this chapter created (names, ranks, deaths, promises, numbers) to
    `bible/updates.md` with `[nNNNN]` citations, and log progress:
    `progress.py log --project <project> "wrote 0012-0015" --next "0016: beats 3-4 of V1A2"`.
-5. At the end of each arc: fold `updates.md` into the bible files, update the thread ledger, reread
-   the arc for contradictions and drift (keep the old version of any chapter you revise in
-   `chapters/.rev/`), write beats for the next arc.
+5. At the end of each arc: run `devices.py book` over everything written so far and fix the
+   habits it finds, fold `updates.md` into the bible files, update the thread ledger, reread the arc
+   for contradictions and drift (keep the old version of any chapter you revise in `chapters/.rev/`),
+   write beats for the next arc.
 
 **Stopping.** When the session cannot hold more (context filling up, the user's limit, a batch of
 chapters delivered), stop at a chapter boundary, log the next step, and tell the user where things
@@ -271,6 +273,10 @@ ending in this session. The plan decides when the story ends.
 - **Scenes, not summary.** The original spends chapters on a fight, a negotiation, a breakthrough.
   So does the continuation. Time skips appear only where the original would use one, at about the
   original's frequency.
+- **No crutch props.** Ledgers, registers, contracts, lists, exact counts, shared meals: a long
+  continuation drifts into using the same few for every debt, proof and feeling. Use them at the
+  original's rate and no more, show the rest through what people do, and count with `devices.py`
+  (`references/writing.md`, "Recurring devices"). Never put a prop on a schedule in a brief.
 - **Do not paste the source.** Outside the project folder (in chat, in summaries) quote the original
   only in short phrases. The novel is someone's copyrighted work and the user already has the file.
 - **Tell the user what is uncertain.** Gaps in the file, contradictions inside the original, guesses
@@ -283,6 +289,7 @@ ending in this session. The plan decides when the story ends.
 | `scripts/ingest.py` | raw .txt → clean chapters with seq numbers, index, ending evidence, warnings |
 | `scripts/chapters.py` | `toc`, `find` (by number, title or text, with citations), `locate` (first match only, for branch points), `address` (forms of address the source never uses), `term` (first and last occurrence), `batches`, `cut` |
 | `scripts/style.py` | `profile` (voice numbers), `pacing` (windows along the book, per-volume lengths), `check` (new chapters against the profile, one by one and as a batch; chapter length against the original's p10–p90; `--reference early` for rebuilds, `recent` when the author changed format at the end) |
+| `scripts/devices.py` | props and plot devices used far more than in the original: `plan` (beats and outline, before writing), `check` (a batch of chapters), `book` (everything so far, chapter endings, and an open search for new habits) |
 | `scripts/leakcheck.py` | after a cut: strings in new chapters that exist only in the sealed part, strongest first |
 | `scripts/bible_check.py` | quotations in the bible and plan files that are not verbatim at their citation or come from the afterword; citations outside the source |
 | `scripts/progress.py` | `init`, `status` (including open 主 threads no arc carries, and in `rebuild` volumes that retrace the original in order), `set`, `log`, `export` (join new chapters into one .txt) |
@@ -295,4 +302,4 @@ ending in this session. The plan decides when the story ends.
 | `references/diagnosis.md` | judging complete / rushed / abandoned, and finding where a rush begins |
 | `references/bible.md` | digesting batches, folding, writing voice.md, spot-checking; all templates |
 | `references/planning.md` | estimating remaining length, the scope proposal, outline levels, plan.json |
-| `references/writing.md` | writing and checking chapters, updating the bible, ending a session |
+| `references/writing.md` | writing and checking chapters, avoiding recurring devices, updating the bible, ending a session |

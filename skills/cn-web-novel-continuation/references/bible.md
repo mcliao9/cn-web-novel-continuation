@@ -215,9 +215,14 @@ Write `voice.md` as instructions to yourself, concrete enough to act on:
 ## 章名
 - 格式：……；长度；常见类型（人名、事件、一句台词）
 ## 惯用词与口头禅（短语清单）
+## 靠什么撑场面
+- 这个作者用什么表现信任、悲痛、承诺、证据；冲突靠什么解决（打、骗、逃、突破、谈判……）；哪些道具和小动作常用，哪些几乎不用
 ## 这个作者不做的事
 ## 抄本瑕疵（不要模仿）
 ```
+
+Write habits as what the author does and how often, never as a quota ("每章至少一处算账"). A quota in
+`voice.md` turns a flavour into a tic, because every chapter obeys it.
 
 Quote the original only in short phrases, enough to pin a habit down. `recurring_phrases` in the
 profile lists strings that occur in many chapters; separate the verbal habits from the proper names.

@@ -1,7 +1,7 @@
 # Estimating length and outlining
 
 Contents: why this stage exists · the estimate (five measures) · the scope proposal · outline
-levels · plan.json · changing the plan later
+levels · one device, many arcs · plan.json · changing the plan later
 
 ## Why this stage exists
 
@@ -181,6 +181,42 @@ Four levels, detailed on a rolling basis.
 Outline in the original's rhythm. If the author alternates fights with quiet chapters, runs
 tournaments over twenty chapters, or lets the hero train off-page for a chapter and then act for
 ten, plan that way. An outline of nothing but plot points produces chapters of nothing but plot.
+
+## One device, many arcs
+
+A plan is where a book picks up its tics. Left alone, a model planning a long story settles conflict
+after conflict with the same few devices, and the favourite is paperwork: a ledger that proves the
+debt, a contract that traps someone, a register of names, a list, a signature. Each arc looks clever
+by itself. Across the book it reads as if everything has to be recorded, and in measured books the
+chapters whose beats named such a device carried two to four times as much of it as the rest.
+
+- **Name each arc's lever.** In the arc's paragraph, say in a few words what turns it: a fight won by a
+  new move, a betrayal, a chase, a breakthrough, a bluff, a discovery on the spot, a sacrifice, a
+  document. Then read the levers down the whole outline. Neighbouring arcs do not share one, and no
+  lever other than those the original itself lives on carries more than about one arc in ten.
+- **Take the mix from the original.** The arc table in `timeline.md` shows how this author resolves
+  things. If his heroes win by force and nerve, a hero who wins by auditing is another book, however
+  neat the plot.
+- **Proof, debt and loyalty do not need paper.** Someone saw it; someone confesses; the thing itself is
+  dug up; the enemy gives himself away; a man simply turns up when he said he would. Reach for a
+  document when the source has one or the plot cannot turn without it.
+- **No prop on a schedule.** Do not write "the ledger appears every few chapters" or "one accounting
+  scene per chapter" into an outline, `voice.md` or a writer's brief unless the profile shows the
+  original at that rate. When several agents write in parallel, each follows such a line without
+  seeing the others, and it multiplies. Give a ceiling for the whole book instead, and say which
+  chapters own the device.
+
+Count it before showing the plan, and again whenever an arc's beats are written:
+
+```bash
+python3 scripts/devices.py plan --project <project>                      # outline and all beats
+python3 scripts/devices.py plan --project <project> plan/arcs/<arc-id>.md
+```
+
+It counts the chapters planned on each family of devices (records, contracts, accounts, exact
+numbers, meals and drink, small hand gestures, keepsakes) against how often the original builds a scene
+on them. Over the ceiling, choose the few chapters where the device earns its place and redesign the
+others. Trading one prop for another (the ledger becomes a photograph) does not count as a redesign.
 
 ## `plan/plan.json`
 

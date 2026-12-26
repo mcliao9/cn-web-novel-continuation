@@ -77,8 +77,8 @@ What happens next:
    time.
 5. Chapters are written to `<书名>-project/chapters/`. Each is checked against the original's style
    numbers (length, paragraph and sentence rhythm, dialogue share, headings), its forms of address
-   against the source, and, after a branch cut, for anything from the sealed later text. When a
-   session ends, the next one resumes from the files.
+   and its recurring props and plot devices against the source, and, after a branch cut, for anything
+   from the sealed later text. When a session ends, the next one resumes from the files.
 
 Reading a whole novel costs tokens in proportion to its size. A 3-million-character novel is roughly
 60 reading batches before the first new chapter.
@@ -93,6 +93,7 @@ skills/cn-web-novel-continuation/
     ingest.py           raw .txt -> clean numbered chapters, index, ending evidence
     chapters.py         find, locate, term, address, toc, batches, cut (seal the text after a branch point)
     style.py            the original's style profile, pacing, and checks of new chapters against it
+    devices.py          props and plot devices the new text uses far more than the original
     bible_check.py      quotations and citations in the bible and plan, checked against the source
     leakcheck.py        strings in new text that exist only after a cut
     progress.py         project state, plan status, progress log, export

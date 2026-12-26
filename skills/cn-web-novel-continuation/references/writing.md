@@ -1,7 +1,7 @@
 # Writing the chapters
 
-Contents: before a session · writing one chapter · what makes it read like the original · pacing ·
-checks · updating the bible · the end of an arc · ending a session · the last chapters of the story
+Contents: before a session · writing one chapter · what makes it read like the original · recurring
+devices · pacing · checks · updating the bible · the end of an arc · ending a session · the last chapters of the story
 
 ## Before a session
 
@@ -66,6 +66,31 @@ Write the chapter in one piece, then read it once as the reader would before run
   tastes. Do not copy scrape damage either (pinyin substitutions, site ads).
 - **Do not reuse the original's sentences.** Match the manner; do not transplant passages.
 
+## Recurring devices
+
+The commonest tic of a long continuation is not a phrase but a crutch: the same kind of object or
+gesture doing the emotional or logical work in scene after scene. The usual one is the written record.
+Someone notes it down, a name goes into a register, a debt is entered in a ledger, a line on a page
+closes the chapter. Others are the meal or cup of wine that stands for friendship, the exact count
+(整整, 足足, 一个不少), the hand gesture that stands for a feeling, the long silent look.
+
+- **Let people carry it.** Trust shows in who turns his back to whom; grief in what someone does next;
+  a promise in its being kept, at a price, on the page; proof in a witness, a slip of the tongue, a
+  fight that only one person could have fought that way. Restraint means fewer words about the feeling.
+  It does not mean moving the feeling into a notebook.
+- **Your bookkeeping is not theirs.** You track promises, numbers and debts in the bible so the story
+  agrees with itself. The characters have no such duty. They remember, forget, guess, and say "差不多".
+  A number goes in when the scene turns on it.
+- **Vary the close.** End on what this author ends on: danger, an arrival, a blow landing, a line of
+  dialogue, a decision. Two neighbouring chapters do not end on the same kind of thing, and a chapter
+  does not end on an inscription or an entry unless its content is the shock.
+- **Once planted, spend it.** A record that matters appears when it is made and when it pays off, not in
+  every chapter between.
+- **What the original loves is allowed**, at the original's rate. A hero who haggles over every coin
+  should go on haggling.
+
+`devices.py` (see Checks) counts these against the source.
+
 ## Pacing
 
 Compression rarely looks like a decision. It looks like one reasonable sentence: "三年后，他已是
@@ -98,6 +123,7 @@ After each chapter (or each small batch):
 
 ```bash
 python3 scripts/style.py check --project <project> chapters/0012.txt chapters/0013.txt
+python3 scripts/devices.py check --project <project> chapters/0010.txt … chapters/0013.txt
 python3 scripts/leakcheck.py --project <project> chapters/0012.txt chapters/0013.txt   # after a cut
 ```
 
@@ -114,6 +140,13 @@ If the check notes that the original's last chapters changed format (an author w
 chapters near the end, so lengths triple), decide which format the new chapters follow. Chapters
 that continue straight after them use `--reference recent`. Chapters that replace a rushed ending
 keep the default, because the rushed chapters are not the model.
+
+`devices.py check` takes the last three or four chapters together and names each family of props and
+devices that runs above anything the original does over the same length, or that closes too many of
+them. A flag on one batch is a question, not an error: about three in ten of an original's own batches
+get one. The same family flagged in two batches running is a habit: rework those scenes ("Recurring
+devices" above). `style.py` cannot see any of this. A book can pass every style measure while a third
+of its chapters turn on a ledger.
 
 `leakcheck.py` lists strings in the new chapters that never occur before the cut and occur
 repeatedly after it. A name, place, technique or rank on that list must go. An everyday word that
@@ -186,11 +219,19 @@ python3 scripts/progress.py log --project <project> "wrote 0012-0013 (V1A2)" --n
    the voice. Compare the last chapters with `voice.md` as strictly as the first. Before changing a
    finished chapter, keep the old version (`chapters/.rev/0016.v1.txt`; the next one is `.v2`) and
    log what changed and why, so the user can see the revision and undo it.
-3. Compare chapters written with chapters planned for the arc (`progress.py status`). Far fewer
+3. Run `python3 scripts/devices.py book --project <project>` on everything written so far, not only the
+   arc. A habit is invisible from inside one arc, and more so when different agents wrote different
+   arcs. It shows each family stretch by stretch, how chapters end compared with the original, and a
+   list of expressions far commoner than in the source, found without a word list. Read that list:
+   names and places are expected, a gesture or stock phrase in a fifth of the chapters is not. Fix the
+   worst chapters, lower the ceiling in the next arc's beats, and add any new habit as a family in
+   `plan/devices.json` so that `check` watches it. Tell the user about a habit that runs through the
+   book; do not leave it for them to find.
+4. Compare chapters written with chapters planned for the arc (`progress.py status`). Far fewer
    means compression; find where scenes became summary.
-4. Write beats for the next arc. If the story has shifted, adjust the outline (see `planning.md`,
-   "Changing the plan later").
-5. Tell the user the arc is done and where the plan stands, if they asked to review at arc ends.
+5. Write beats for the next arc. If the story has shifted, adjust the outline (see `planning.md`,
+   "Changing the plan later"). Then run `devices.py plan` on them.
+6. Tell the user the arc is done and where the plan stands, if they asked to review at arc ends.
 
 ## Ending a session
 
